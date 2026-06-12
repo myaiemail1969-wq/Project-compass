@@ -1,0 +1,8 @@
+[autorun]
+label=Project Compass
+icon=compass\00_BOOT_SYSTEM\compass.ico
+action=Start Project Compass
+open=START_COMPASS.bat
+shell\start=Start Project Compass
+shell\start\command=START_COMPASS.bat
+shell=start

@@ -1,0 +1,120 @@
+=====================================================================
+  PROJECT COMPASS — MANUAL DOWNLOAD GUIDE
+  Reference material for the Mechanic, Handyman, and Ranger advisors
+  Save all files to: 03_THE_ARCHIVES\downloads\<category>\
+=====================================================================
+
+─────────────────────────────────────────────────────────────────────
+DISCLAIMER
+─────────────────────────────────────────────────────────────────────
+The links below point to third-party sites that this project does not
+control. URLs, availability, and licensing terms can all change
+without notice — confirm that any file you download is legitimately
+free to use under the license its publisher offers and the laws that
+apply to you, before relying on it or copying it onto the drive.
+
+=====================================================================
+MOST IMPORTANT — GET THESE FIRST
+=====================================================================
+
+[HOME] FEMA "Are You Ready?" — Emergency Preparedness Guide
+  Go to  : https://www.ready.gov/sites/default/files/2020-03/ready_are-you-ready-guide.pdf
+  Save as: downloads\home\fema_are_you_ready.pdf
+  Why    : Covers home emergencies, utility shutoffs, evacuation — the
+           most referenced single document for @Handyman scenarios
+
+[OUTDOOR] American Red Cross — First Aid/CPR/AED Handbook (Participant)
+  Search : "Red Cross First Aid Handbook PDF" — look for the free
+           participant version on redcross.org/take-a-class or their
+           Google Drive shares
+  Save as: downloads\outdoor\redcross_first_aid_handbook.pdf
+  Why    : Covers bleeding, sprains, hypothermia, heat illness —
+           core reference for @Ranger first-aid responses
+
+[OUTDOOR] US Army Survival Manual — FM 21-76
+  Search : "FM 21-76 survival manual PDF" in your browser
+  Try    : https://www.globalsecurity.org/military/library/policy/army/fm/21-76/
+  Save as: downloads\outdoor\army_fm21-76_survival.pdf
+  Why    : Navigation, shelter, water, signaling — the comprehensive
+           wilderness survival reference
+
+─────────────────────────────────────────────────────────────────────
+AUTOMOTIVE
+─────────────────────────────────────────────────────────────────────
+
+[AUTO] NHTSA — Buying a Safer Car (vehicle systems overview)
+  Go to  : https://www.nhtsa.gov/sites/nhtsa.gov/files/buying_a_safer_car_2013_v6.pdf
+  Save as: downloads\automotive\nhtsa_buying_safer_car.pdf
+
+[AUTO] FEMA — Emergency Vehicle Kit Checklist
+  Go to  : https://www.ready.gov/car
+  Print  : Or save the page as PDF — covers what to keep in your car
+  Save as: downloads\automotive\fema_vehicle_emergency_kit.pdf
+
+[AUTO] OSHA — Driving Safely on the Road (fleet safety guide)
+  Search : "OSHA fleet safety" or "OSHA driving safely PDF"
+  Save as: downloads\automotive\osha_driving_safety.pdf
+
+─────────────────────────────────────────────────────────────────────
+HOME REPAIR & EMERGENCIES
+─────────────────────────────────────────────────────────────────────
+
+[HOME] FEMA — Repairing Your Flooded Home
+  Go to  : https://www.fema.gov/sites/default/files/2020-07/fema_repairing-flooded-home_fema-234.pdf
+  Save as: downloads\home\fema_repairing_flooded_home.pdf
+  Why    : Water damage, mold, structural checks after flooding
+
+[HOME] HUD — Home Maintenance Guide for First-Time Homeowners
+  Search : "HUD home maintenance guide PDF" on hud.gov
+  Save as: downloads\home\hud_home_maintenance_guide.pdf
+
+[HOME] EPA — Mold Remediation in Schools and Commercial Buildings
+  Go to  : https://www.epa.gov/sites/default/files/2014-08/documents/moldremediation.pdf
+  Save as: downloads\home\epa_mold_remediation.pdf
+  Why    : Detailed guide to mold identification and safe removal
+
+[HOME] Consumer Product Safety Commission — Home Safety Checklist
+  Search : "CPSC home safety checklist PDF"
+  Save as: downloads\home\cpsc_home_safety_checklist.pdf
+
+─────────────────────────────────────────────────────────────────────
+OUTDOOR SAFETY & WILDERNESS
+─────────────────────────────────────────────────────────────────────
+
+[OUTDOOR] National Park Service — Bear Safety Guides
+  Go to  : https://www.nps.gov/subjects/bears/safety.htm
+  Save as: downloads\outdoor\nps_bear_safety.pdf
+  Why    : Covers black bear and grizzly response — core @Ranger content
+
+[OUTDOOR] US Forest Service — Leave No Trace and Trail Safety
+  Search : "USFS hiking safety PDF" or visit fs.usda.gov
+  Save as: downloads\outdoor\usfs_hiking_safety.pdf
+
+[OUTDOOR] NOLS — Wilderness First Aid Basics (free excerpts)
+  Search : "NOLS wilderness medicine free PDF" for their publicly
+           shared excerpts on hypothermia, altitude, trauma
+  Save as: downloads\outdoor\nols_wilderness_first_aid.pdf
+
+[OUTDOOR] US Army — FM 4-25.11 First Aid
+  Search : "FM 4-25.11 first aid PDF" in your browser
+  Try    : https://www.globalsecurity.org/military/library/policy/army/fm/4-25-11/
+  Save as: downloads\outdoor\army_fm4-25-11_first_aid.pdf
+
+[OUTDOOR] NOAA — Lightning Safety Guide
+  Go to  : https://www.lightningsafety.noaa.gov/
+  Save as: downloads\outdoor\noaa_lightning_safety.pdf
+
+─────────────────────────────────────────────────────────────────────
+AFTER DOWNLOADING
+─────────────────────────────────────────────────────────────────────
+
+Run these to convert and index everything:
+
+  python 03_THE_ARCHIVES\convert_to_text.py --root <drive_path>\compass
+  python 03_THE_ARCHIVES\index_archives.py  --root <drive_path>\compass
+
+The auto-downloader handles a few stable sources:
+
+  python 03_THE_ARCHIVES\download_references.py --root <drive_path>\compass
+
+=====================================================================

@@ -1,0 +1,181 @@
+=====================================================================
+  PROJECT COMPASS — DRIVE SETUP GUIDE
+  Step-by-step from blank drive to working offline advisor system
+=====================================================================
+
+─────────────────────────────────────────────────────────────────────
+DISCLAIMER
+─────────────────────────────────────────────────────────────────────
+Project Compass is a preparedness tool for offline reference and AI
+guidance when no other resources are available. The source material
+and AI-generated guidance it provides may describe procedures with
+real risk attached — automotive, electrical, plumbing, or physical.
+
+It is provided "as is," with no warranty of accuracy, completeness,
+or fitness for any purpose. Cross-check any procedure against the
+archived source material and your own judgment, especially when safer
+options (trained professionals, proper equipment, controlled
+conditions) are available to you. You assume full responsibility for
+how this system, and the information it provides, is used.
+
+WHAT YOU NEED BEFORE YOU START
+───────────────────────────────
+  Hardware:
+    Flash drive — minimum 32 GB, recommended 64 GB or larger
+    ExFAT format (readable on Windows, Linux, and macOS)
+    A computer WITH internet to do the initial download
+    The target machine does NOT need internet
+
+  Drive size planning:
+    Binaries (llama-cli)               ~500 MB
+    Small model (2B, fallback)         ~1.5 GB
+    Main model (7-8B, recommended)     ~4.7 GB
+    Reference library (PDFs)          ~1-2 GB
+    Personal vault                    remaining space
+    ─────────────────────────────────────────────
+    Minimum functional drive           16 GB
+    Comfortable full kit               64 GB
+
+  Software needed on your DOWNLOAD machine only:
+    git        (https://git-scm.com)
+    python 3   (https://www.python.org — 3.10 or newer)
+    pip        (comes with Python)
+
+=====================================================================
+STEP 1 — FORMAT THE DRIVE
+=====================================================================
+
+  On Windows:
+    Right-click the drive → Format → File System: exFAT
+    Label: COMPASS (or whatever you like)
+    Check "Quick Format" → Start
+
+  On macOS:
+    Disk Utility → Select drive → Erase
+    Format: ExFAT, Scheme: Master Boot Record
+
+  On Linux:
+    mkfs.exfat -n COMPASS /dev/sdX   (replace sdX with your device)
+
+=====================================================================
+STEP 2 — CLONE THE PROJECT
+=====================================================================
+
+  Replace D:\COMPASS with your actual drive path:
+
+  Windows (CMD):
+    git clone https://github.com/myaiemail1969-wq/project-compass D:\COMPASS\compass
+    cd D:\COMPASS\compass
+
+  macOS / Linux:
+    git clone https://github.com/myaiemail1969-wq/project-compass /media/COMPASS/compass
+    cd /media/COMPASS/compass
+
+  Copy the root launchers to the root of the drive:
+    Windows: copy START_COMPASS.bat D:\COMPASS\
+             copy autorun.inf D:\COMPASS\
+    macOS:   cp "Start Compass.command" /media/COMPASS/
+
+=====================================================================
+STEP 3 — DOWNLOAD THE MODEL
+=====================================================================
+
+  Recommended: Dolphin 2.9.1 Llama-3 8B (uncensored, direct answers)
+
+  Download from HuggingFace (browser download — large file, ~4.7 GB):
+    https://huggingface.co/bartowski/dolphin-2.9.1-llama-3-8b-GGUF
+
+  Click: dolphin-2.9.1-llama-3-8b-Q4_K_M.gguf → Download
+
+  Save to: compass\01_THE_BRAINS\dolphin-2.9.1-llama-3-8b-Q4_K_M.gguf
+
+  Fallback (smaller, faster, ~1.1 GB):
+    https://huggingface.co/bartowski/dolphin-2.9.3-qwen2.5-1.5b-GGUF
+    File: dolphin-2.9.3-qwen2.5-1.5b-Q4_K_M.gguf
+
+=====================================================================
+STEP 4 — DOWNLOAD llama-cli (THE ENGINE)
+=====================================================================
+
+  Go to: https://github.com/ggerganov/llama.cpp/releases
+  Find the latest release and download:
+    Windows: llama-b****-bin-win-cpu-x64.zip
+    macOS:   llama-b****-bin-macos-arm64.zip  (M1/M2/M3)
+             llama-b****-bin-macos-x64.zip    (Intel)
+    Linux:   llama-b****-bin-ubuntu-x64.zip
+
+  Extract the zip. Copy the CONTENTS of the bin/ folder into:
+    Windows: compass\00_BOOT_SYSTEM\bin\win\
+    macOS:   compass\00_BOOT_SYSTEM\bin\mac\
+    Linux:   compass\00_BOOT_SYSTEM\bin\linux\
+
+  You need: llama-cli.exe (Windows) or llama-cli (macOS/Linux)
+
+=====================================================================
+STEP 5 — INSTALL PYTHON DEPENDENCIES
+=====================================================================
+
+  From inside the compass\ folder:
+
+    pip install pdfplumber          (PDF text extraction)
+    pip install libzim              (optional — ZIM archive support)
+
+=====================================================================
+STEP 6 — DOWNLOAD REFERENCE LIBRARY
+=====================================================================
+
+  Automatic (stable government sources):
+    python 03_THE_ARCHIVES\download_references.py --root .
+
+  Manual (browser-based — see the full list):
+    Notepad 03_THE_ARCHIVES\MANUAL_DOWNLOADS.txt
+
+  After downloading, convert and index everything:
+    python 03_THE_ARCHIVES\convert_to_text.py --root .
+    python 03_THE_ARCHIVES\index_archives.py  --root .
+
+=====================================================================
+STEP 7 — TEST IT
+=====================================================================
+
+  Windows: double-click START_COMPASS.bat at the root of the drive
+           or run: compass\00_BOOT_SYSTEM\start-windows.bat
+
+  macOS:   double-click "Start Compass.command"
+           (right-click → Open the first time to bypass Gatekeeper)
+
+  Linux:   bash compass/00_BOOT_SYSTEM/start-linux-cli.sh
+
+  You should see the boot banner and a prompt. Try:
+    "My car has a flat tire on the highway — what do I do?"
+    "My kitchen sink is clogged and water is backing up"
+    "I think I'm lost on a hiking trail"
+
+=====================================================================
+ADVISORS
+=====================================================================
+
+  @Mechanic   Car trouble, roadside breakdowns, warning lights,
+              dead battery, flat tire, overheating
+
+  @Handyman   Home emergencies — burst pipes, tripped breakers,
+              gas smell, clogged drains, basic repairs
+
+  @Ranger     Lost hiking, stranded roadside, wilderness first aid,
+              animal encounters, weather, navigation without GPS
+
+  Type a question and the system routes it automatically, or
+  start your message with @Mechanic / @Handyman / @Ranger to be
+  specific about which advisor you want.
+
+=====================================================================
+PERSONAL VAULT (OPTIONAL)
+=====================================================================
+
+  Store encrypted copies of important documents on the drive:
+    bash compass/06_PERSONAL_VAULT/vault.sh init
+    bash compass/06_PERSONAL_VAULT/vault.sh encrypt myfile.pdf
+
+  See compass\06_PERSONAL_VAULT\VAULT_README.txt for full instructions.
+
+=====================================================================
